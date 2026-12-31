@@ -46,13 +46,13 @@ Developer-Skill-Radar/
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/iqbolshoh/developer-skill-radar.git
+git clone https://github.com/iqbolshoh/javascript-skill-radar.git
 ```
 
 ### 2. Open Project
 
 ```bash
-cd developer-skill-radar
+cd javascript-skill-radar
 ```
 
 ### 3. Run Project
