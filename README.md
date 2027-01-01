@@ -28,11 +28,14 @@ Plain **HTML, CSS and JavaScript** plus **Chart.js** from a CDN. No build step, 
 
 - 🎯 **Radar chart** (Chart.js) of six skills: React, Node.js, PHP, Laravel, MySQL and UI/UX, on a 0–100 scale.
 - 📊 **Animated progress bars**, each with its own gradient, that grow to the skill level on load.
-- 📈 **Counting percentages** that tick up from 0% next to every bar.
+- 📈 **Counting percentages** that tick up from 0% in step with their bar (one time-based animation, same speed on 60 Hz and 120 Hz screens).
+- 🧾 **One source of truth:** each skill is written once in `index.html`; the chart, bars and counters are all built from it.
 - 💎 **Glassmorphism card** with blurred glow blobs and a soft neon shadow on a dark navy background.
-- 🧭 **Floating glass header** with the logo, navigation and a gradient "Hire Me" button.
-- 📇 **Footer** with navigation, contact details, social links and three stat tiles.
-- 📱 **Responsive layout:** the chart and the bars stack into one column below 900 px.
+- 🧭 **Floating glass header** with the logo, navigation and a gradient "Hire Me" button (email).
+- 📇 **Footer** with navigation, clickable email/phone, social links and three stat tiles.
+- 📱 **Responsive layout:** the chart and the bars stack into one column below 900 px; on phones the header keeps just the logo and the button, and the stat tiles stack.
+- ♿ **Reduced motion respected:** with `prefers-reduced-motion` the bars appear at full width right away.
+- 🛟 **Works without the CDN:** if Chart.js fails to load, the chart area hides and the bars still animate.
 
 ## 📸 Screenshots
 
@@ -42,15 +45,21 @@ Plain **HTML, CSS and JavaScript** plus **Chart.js** from a CDN. No build step, 
 | :---: | :---: |
 | ![Desktop first view](./screenshots/desktop.webp) | ![Bars and counters animating](./screenshots/desktop-loading.webp) |
 
-| Full page | Laptop (1280 px) |
+| Footer | Laptop (1280 px) |
 | :---: | :---: |
-| ![Full desktop page](./screenshots/desktop-full.webp) | ![Laptop view](./screenshots/laptop.webp) |
+| ![Desktop footer](./screenshots/desktop-footer.webp) | ![Laptop view](./screenshots/laptop.webp) |
 
-### 📱 Tablet and mobile
+### 📲 Tablet (768 px)
 
-| Tablet (768 px) | Mobile (390 px) | Mobile, full page |
-| :---: | :---: | :---: |
-| ![Tablet full page](./screenshots/tablet-full.webp) | ![Mobile first view](./screenshots/mobile.webp) | ![Mobile full page](./screenshots/mobile-full.webp) |
+| First view | Footer |
+| :---: | :---: |
+| ![Tablet first view](./screenshots/tablet.webp) | ![Tablet footer](./screenshots/tablet-footer.webp) |
+
+### 📱 Mobile (390 px)
+
+| First view | Skill bars | Footer | Stat tiles |
+| :---: | :---: | :---: | :---: |
+| ![Mobile first view](./screenshots/mobile.webp) | ![Mobile skill bars](./screenshots/mobile-skills.webp) | ![Mobile footer](./screenshots/mobile-footer.webp) | ![Mobile stat tiles](./screenshots/mobile-stats.webp) |
 
 ## 🚀 Getting Started
 
@@ -70,11 +79,23 @@ python3 -m http.server 8000
 
 ## 🎨 Customizing the Skills
 
-Each skill level currently lives in three places, so keep them in sync when you change one:
+Each skill is defined once, in `index.html`:
 
-1. 🧾 `index.html` — the label and the `data-target` of the counter (`<span class="counter" data-target="95">`).
-2. 🎨 `style.css` — the bar width in the matching `@keyframes` (`@keyframes react{to{width:95%;}}`) and the bar gradient.
-3. 📈 `script.js` — the radar `labels` and `data` arrays.
+```html
+<div class="skill">
+    <div class="skill-info">
+        <span>React.js</span>
+        <span class="counter" data-target="95">0%</span>
+    </div>
+    <div class="progress">
+        <div class="fill react"></div>
+    </div>
+</div>
+```
+
+- ✏️ Change the label or the `data-target` value (0–100) and the radar point, the bar width and the counter all follow.
+- ➕ Add or remove a whole `.skill` block to change the number of radar axes.
+- 🎨 The bar gradient comes from the second class on `.fill` (`react`, `node`, `php`, `laravel`, `mysql`, `ui` in `style.css`); add your own class for a new colour.
 
 ## 🗂 Structure
 
@@ -82,7 +103,7 @@ Each skill level currently lives in three places, so keep them in sync when you 
 javascript-skill-radar/
 ├── index.html      # header, skills card (canvas + bars), footer
 ├── style.css       # layout, glass card, bar gradients and animations
-├── script.js       # Chart.js radar + percentage counters
+├── script.js       # reads the skills, draws the radar, animates bars + counters
 ├── screenshots/    # README images (WebP)
 ├── LICENSE
 └── README.md
@@ -91,9 +112,9 @@ javascript-skill-radar/
 ## 🛠 Tech Stack
 
 - 🧱 **HTML5** for the page structure
-- 🎨 **CSS3**: grid, `backdrop-filter`, gradients and `@keyframes`
-- ⚙️ **Vanilla JavaScript**: `requestAnimationFrame` counters
-- 📊 **[Chart.js](https://www.chartjs.org/)** for the radar chart
+- 🎨 **CSS3**: grid, `backdrop-filter`, gradients and media queries
+- ⚙️ **Vanilla JavaScript**: one `requestAnimationFrame` animation for bars and counters
+- 📊 **[Chart.js](https://www.chartjs.org/)** 4.6.4 (pinned, from jsDelivr) for the radar chart
 - 🔤 **[Poppins](https://fonts.google.com/specimen/Poppins)** from Google Fonts
 
 ## 🤝 Contributing
