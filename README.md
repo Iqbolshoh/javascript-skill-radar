@@ -1,244 +1,131 @@
-# 🧑‍💻 Developer Skill Radar
+# 🧑‍💻 JavaScript Skill Radar
 
-A modern and responsive **Developer Skill Radar Dashboard** built using **HTML, CSS, JavaScript, and Chart.js**. This project showcases technical skills through an interactive radar chart, animated progress bars, glassmorphism effects, and a professional portfolio-inspired design.
+A one-page **developer skills dashboard**: a Chart.js radar chart next to animated, gradient progress bars, wrapped in a dark glassmorphism card. 🎯 Drop it into a portfolio to show what you work with at a glance.
 
----
+Plain **HTML, CSS and JavaScript** plus **Chart.js** from a CDN. No build step, no framework. ⚡
+
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1C.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Chart.js-FF6384.svg?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge" alt="MIT License">
+</p>
+
+## 📚 Table of Contents
+
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🚀 Getting Started](#-getting-started)
+- [🎨 Customizing the Skills](#-customizing-the-skills)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
 ## ✨ Features
 
-* 🎯 Interactive Radar Chart
-* 📊 Animated Skill Progress Bars
-* 🌙 Modern Dark Theme
-* 💎 Glassmorphism UI Design
-* ⚡ Smooth Hover Effects
-* 📱 Fully Responsive Layout
-* 🎨 Gradient Skill Indicators
-* 🚀 Portfolio Ready Design
-* 📈 Animated Percentage Counters
-* 🔥 Neon Glow Effects
+- 🎯 **Radar chart** (Chart.js) of six skills: React, Node.js, PHP, Laravel, MySQL and UI/UX, on a 0–100 scale.
+- 📊 **Animated progress bars**, each with its own gradient, that grow to the skill level on load.
+- 📈 **Counting percentages** that tick up from 0% next to every bar.
+- 💎 **Glassmorphism card** with blurred glow blobs and a soft neon shadow on a dark navy background.
+- 🧭 **Floating glass header** with the logo, navigation and a gradient "Hire Me" button.
+- 📇 **Footer** with navigation, contact details, social links and three stat tiles.
+- 📱 **Responsive layout:** the chart and the bars stack into one column below 900 px.
 
----
+## 📸 Screenshots
 
-## 🛠️ Technologies Used
+### 🖥 Desktop
 
-* HTML5
-* CSS3
-* JavaScript (ES6)
-* Chart.js
+| First view (1440 px) | While the bars animate |
+| :---: | :---: |
+| ![Desktop first view](./screenshots/desktop.webp) | ![Bars and counters animating](./screenshots/desktop-loading.webp) |
 
----
+| Full page | Laptop (1280 px) |
+| :---: | :---: |
+| ![Full desktop page](./screenshots/desktop-full.webp) | ![Laptop view](./screenshots/laptop.webp) |
 
-## 📂 Project Structure
+### 📱 Tablet and mobile
 
-```text
-Developer-Skill-Radar/
-│
-├── index.html
-├── style.css
-├── script.js
-└── README.md
-```
-
----
+| Tablet (768 px) | Mobile (390 px) | Mobile, full page |
+| :---: | :---: | :---: |
+| ![Tablet full page](./screenshots/tablet-full.webp) | ![Mobile first view](./screenshots/mobile.webp) | ![Mobile full page](./screenshots/mobile-full.webp) |
 
 ## 🚀 Getting Started
 
-### 1. Clone Repository
-
 ```bash
-git clone https://github.com/iqbolshoh/javascript-skill-radar.git
-```
-
-### 2. Open Project
-
-```bash
+git clone https://github.com/Iqbolshoh/javascript-skill-radar.git
 cd javascript-skill-radar
 ```
 
-### 3. Run Project
+Open `index.html` in a browser, or serve the folder locally:
 
-Simply open:
-
-```text
-index.html
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
 ```
 
-in your browser.
+🌐 An internet connection is needed the first time: Chart.js and the Poppins font load from CDNs.
 
-No installation or build tools required.
+## 🎨 Customizing the Skills
 
----
+Each skill level currently lives in three places, so keep them in sync when you change one:
 
-## 🎨 UI Components
+1. 🧾 `index.html` — the label and the `data-target` of the counter (`<span class="counter" data-target="95">`).
+2. 🎨 `style.css` — the bar width in the matching `@keyframes` (`@keyframes react{to{width:95%;}}`) and the bar gradient.
+3. 📈 `script.js` — the radar `labels` and `data` arrays.
 
-### Header
-
-* Logo Section
-* Navigation Menu
-* Call To Action Button
-
-### Skill Radar
-
-* Interactive Radar Chart
-* Skill Visualization
-* Real-Time Progress Indicators
-
-### Skills Section
-
-* React.js
-* Node.js
-* PHP
-* Laravel
-* MySQL
-* UI/UX Design
-
-### Footer
-
-* Contact Information
-* Social Links
-* Navigation Links
-* Copyright Section
-
----
-
-## 📱 Responsive Design
-
-The project is optimized for:
-
-* Desktop
-* Laptop
-* Tablet
-* Mobile Devices
-
----
-
-## 💡 Customization
-
-You can easily modify:
-
-* Colors
-* Skill Levels
-* Radar Labels
-* Fonts
-* Animations
-* Layout Structure
-
-inside:
+## 🗂 Structure
 
 ```text
-style.css
-script.js
+javascript-skill-radar/
+├── index.html      # header, skills card (canvas + bars), footer
+├── style.css       # layout, glass card, bar gradients and animations
+├── script.js       # Chart.js radar + percentage counters
+├── screenshots/    # README images (WebP)
+├── LICENSE
+└── README.md
 ```
 
----
+## 🛠 Tech Stack
 
-## 🌟 Future Improvements
-
-* Particle Background Animation
-* Dark / Light Mode Toggle
-* GitHub API Integration
-* Real Contribution Statistics
-* Framer Motion Animations
-* 3D Hover Effects
-* Skill Filtering System
-
----
-
-## 👨‍💻 Author
-
-**Iqbolshoh Ilhomjonov**
-
-🚀 Full-Stack Developer
-
-🌍 Uzbekistan, Samarqand
-
-🌐 https://iqbolshoh.uz/
-
-💼 Freelancer & Web Developer
-
-📈 4+ Years of Experience Building Modern Websites
-
----
-
-## ⭐ Support
-
-If you like this project, don't forget to leave a star ⭐ on GitHub. Your support helps motivate the development of more open-source projects.
-
-Thank you for visiting this repository!
-
-
-## 📜 License
-
-This project is open-source and available under the **MIT License**.
+- 🧱 **HTML5** for the page structure
+- 🎨 **CSS3**: grid, `backdrop-filter`, gradients and `@keyframes`
+- ⚙️ **Vanilla JavaScript**: `requestAnimationFrame` counters
+- 📊 **[Chart.js](https://www.chartjs.org/)** for the radar chart
+- 🔤 **[Poppins](https://fonts.google.com/specimen/Poppins)** from Google Fonts
 
 ## 🤝 Contributing
 
-🎯 Contributions are welcome! If you have suggestions or want to enhance the project, feel free to fork the repository and submit a pull request.
+Contributions are welcome! 💡 A few ideas:
+
+- 🌗 a light theme toggle;
+- 🗃 loading the skills from a JSON file;
+- 🐙 pulling language stats from the GitHub API.
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-idea`.
+3. Commit, push and open a pull request.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Iqbolshoh Ilhomjonov.
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let’s connect! You can reach me on these platforms:
+💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
 
 <div align="center">
-  <table>
-    <tr>
-      <td>
-        <a href="https://iqbolshoh.uz" target="_blank">
-          <img src="https://img.icons8.com/color/48/domain.png" 
-               height="40" width="40" alt="Website" title="Website" />
-        </a>
-      </td>
-      <td>
-        <a href="mailto:iilhomjonov777@gmail.com" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/gmail.svg"
-               height="40" width="40" alt="Email" title="Email" />
-        </a>
-      </td>
-      <td>
-        <a href="https://github.com/iqbolshoh" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg"
-               height="40" width="40" alt="GitHub" title="GitHub" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.linkedin.com/in/iqbolshoh/" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/linkedin.svg"
-               height="40" width="40" alt="LinkedIn" title="LinkedIn" />
-        </a>
-      </td>
-      <td>
-        <a href="https://t.me/iqbolshoh_777" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/telegram.svg"
-               height="40" width="40" alt="Telegram" title="Telegram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://wa.me/998997799333" target="_blank">
-          <img src="https://github.com/gayanvoice/github-active-users-monitor/blob/master/public/images/icons/whatsapp.svg"
-               height="40" width="40" alt="WhatsApp" title="WhatsApp" />
-        </a>
-      </td>
-      <td>
-        <a href="https://instagram.com/iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg"
-               height="40" width="40" alt="Instagram" title="Instagram" />
-        </a>
-      </td>
-      <td>
-        <a href="https://x.com/iqbolshoh_777" target="_blank">
-          <img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white"
-               height="40" width="40" alt="X" title="X (Twitter)" />
-        </a>
-      </td>
-      <td>
-        <a href="https://www.youtube.com/@Iqbolshoh_777" target="_blank">
-          <img src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/youtube.svg"
-               height="40" width="40" alt="YouTube" title="YouTube" />
-        </a>
-      </td>
-    </tr>
-  </table>
+
+[![Website](https://img.shields.io/badge/Website-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://iqbolshoh.uz)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:iilhomjonov777@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/iqbolshoh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/iqbolshoh)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/+998997799333)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/998997799333)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/iqbolshoh.dev)
+[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/iqbolshoh_dev)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@iqbolshoh_dev)
+
 </div>
-
-
-
